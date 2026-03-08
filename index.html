@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCAS English Practice Paper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f3f4f6;
+            color: #111827;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .exam-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-top: 5rem;
+            margin-bottom: 2rem;
+        }
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: #ef4444;
+            padding: 0.25rem 1rem;
+            border-radius: 4px;
+            letter-spacing: 2px;
+        }
+        .part-section {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+        .reading-text {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+        .question-box {
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        input[type="text"] {
+            font-family: 'Times New Roman', Times, serif;
+            border: 1px solid #9ca3af;
+            border-radius: 4px;
+            padding: 0.5rem;
+            width: 100%;
+        }
+        .radio-group label {
+            display: block;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+        }
+        .radio-group input {
+            margin-right: 0.5rem;
+        }
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+        table.data-table th, table.data-table td {
+            border: 1px solid #9ca3af;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        table.data-table th {
+            background-color: #e5e7eb;
+            color: #1e3a8a;
+        }
+        /* Bar Chart Styles */
+        .bar-chart-wrapper {
+            display: flex;
+            align-items: flex-end;
+            height: 220px;
+            border-left: 2px solid #374151;
+            border-bottom: 2px solid #374151;
+            padding-left: 10px;
+            gap: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .y-axis-labels {
+            position: absolute;
+            left: -35px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            padding-bottom: 20px;
+        }
+        .bar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 45px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .bar {
+            background-color: #1e3a8a;
+            width: 100%;
+            transition: height 0.5s ease-in-out;
+        }
+        .bar-label {
+            margin-top: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        /* Flowchart Styles */
+        .flowchart-node {
+            padding: 0.5rem 1rem;
+            background-color: #eff6ff;
+            border: 2px solid #1e3a8a;
+            color: #1e3a8a;
+            font-weight: bold;
+            text-align: center;
+        }
+        .flowchart-rounded {
+            border-radius: 50px;
+        }
+        /* Pie Chart Styles */
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #1e40af 0% 15%,     /* Below 60% (Dark Blue) */
+                #3b82f6 15% 40%,    /* 60-79% (Blue) */
+                #93c5fd 40% 75%,    /* 80-89% (Light Blue) */
+                #dbeafe 75% 100%    /* 90-100% (Pale Blue) */
+            );
+            border: 2px solid #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sticky-header">
+        <h1 class="text-xl font-bold">TCAS English Practice Paper (Grade 12)</h1>
+        <div class="flex items-center gap-4">
+            <span>Time Remaining:</span>
+            <div id="timerDisplay" class="timer">60:00</div>
+        </div>
+    </div>
+
+    <div class="exam-container" id="examContainer">
+        <div class="mb-8 text-center">
+            <h2 class="text-3xl font-bold mb-2 text-blue-900">English for Communication and Grammar Fundamentals</h2>
+            <p class="text-gray-600 mb-6">Total Items: 80 | Total Points: 100 | Target: Top 20 performers (80%+)</p>
+            
+            <!-- Examination Structure Table -->
+            <div class="overflow-x-auto max-w-3xl mx-auto mb-6">
+                <h4 class="font-bold text-left mb-2 text-blue-900">EXAMINATION STRUCTURE</h4>
+                <table class="data-table text-sm">
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>Skill Area</th>
+                            <th>Items</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Part 1</td><td>Listening and Speaking Skills</td><td>1-20</td><td>25</td></tr>
+                        <tr><td>Part 2</td><td>Reading Skills</td><td>21-60</td><td>50</td></tr>
+                        <tr><td>Part 3</td><td>Writing Skills</td><td>61-80</td><td>25</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-left max-w-sm mx-auto mt-6">
+                <label class="font-bold">Student Name:</label>
+                <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required>
+            </div>
+        </div>
+
+        <form id="examForm">
+
+            <!-- PART 1: LISTENING AND SPEAKING -->
+            <div class="part-section">
+                <h3 class="text-2xl font-bold mb-4 text-blue-900">PART 1: LISTENING AND SPEAKING SKILLS (Items 1-20)</h3>
+                
+                <div class="reading-text">
+                    <strong>Conversation 1: At a University Library</strong><br>
+                    <strong>Librarian:</strong> Good morning. How can I help you today?<br>
+                    <strong>Student:</strong> Hi. I'm looking for a book on artificial intelligence, but I can't find it on the shelves.<br>
+                    <strong>Librarian:</strong> Have you checked our online catalog? It will show you the exact location and availability.<br>
+                    <strong>Student:</strong> I tried, but the system said the book is available, yet it's not on the shelf. <strong>(1) _____</strong>?<br>
+                    <strong>Librarian:</strong> Let me check our reservation system. Sometimes books are held for pickup. <strong>(2) _____</strong>?<br>
+                    <strong>Student:</strong> It's "Machine Learning Fundamentals" by Dr. Sarah Chen.<br>
+                    <strong>Librarian:</strong> Ah, I see the issue. The book is currently <strong>(3) _____</strong> for another student. It should be returned by Friday.<br>
+                    <strong>Student:</strong> I see. Is there a way to <strong>(4) _____</strong> when it becomes available?<br>
+                    <strong>Librarian:</strong> Absolutely. I can put you on the waiting list and send you an email notification.
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box">
+                        <p class="font-bold">1.</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q1" value="1"> 1. What should I do</label>
+                            <label><input type="radio" name="q1" value="2"> 2. Where is the book</label>
+                            <label><input type="radio" name="q1" value="3"> 3. Could you help me</label>
+                            <label><input type="radio" name="q1" value="4"> 4. Is the library open</label>
+                        </div>
+                    </div>
+                    <div class="question-box">
+                        <p class="font-bold">2.</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q2" value="1"> 1. What's your name</label>
+                            <label><input type="radio" name="q2" value="2"> 2. What's the title</label>
+                            <label><input type="radio" name="q2" value="3"> 3. Where do you live</label>
+                            <label><input type="radio" name="q2" value="4"> 4. When do you need it</label>
+                        </div>
+                    </div>
+                    <div class="question-box">
+                        <p class="font-bold">3.</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q3" value="1"> 1. on sale</label>
+                            <label><input type="radio" name="q3" value="2"> 2. out of stock</label>
+                            <label><input type="radio" name="q3" value="3"> 3. being held</label>
+                            <label><input type="radio" name="q3" value="4"> 4. under review</label>
+                        </div>
+                    </div>
+                    <div class="question-box">
+                        <p class="font-bold">4.</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q4" value="1"> 1. be informed</label>
+                            <label><input type="radio" name="q4" value="2"> 2. find another</label>
+                            <label><input type="radio" name="q4" value="3"> 3. check online</label>
+                            <label><input type="radio" name="q4" value="4"> 4. come back later</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reading-text mt-6">
+                    <strong>Conversation 2: Discussing Career Plans</strong><br>
+                    <strong>Advisor:</strong> So, have you given any thought to your career path after graduation?<br>
+                    <strong>Student:</strong> Yes, actually. I've been considering several options, but I'm still <strong>(5) _____</strong> about which direction to take.<br>
+                    <strong>Advisor:</strong> That's perfectly normal. What fields are you most interested in?<br>
+                    <strong>Student:</strong> I'm drawn to both data science and environmental science. They're quite different, I know.<br>
+                    <strong>Advisor:</strong> Not necessarily. In fact, there's a growing field called environmental data analytics that <strong>(6) _____</strong> both.<br>
+                    <strong>Student:</strong> Really? I hadn't thought about that combination. What kind of work would that involve?<br>
+                    <strong>Advisor:</strong> You'd use data analysis to solve environmental problems tracking climate patterns, <strong>(7) _____</strong> wildlife populations, or optimizing renewable energy systems.<br>
+                    <strong>Student:</strong> That sounds fascinating! How can I prepare for such a career?<br>
+                    <strong>Advisor:</strong> I'd recommend taking courses in both statistics and environmental studies. <strong>(8) _____</strong>, an internship would give you practical experience.
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box"><p class="font-bold">5.</p><div class="radio-group"><label><input type="radio" name="q5" value="1"> 1. certain</label><label><input type="radio" name="q5" value="2"> 2. confused</label><label><input type="radio" name="q5" value="3"> 3. excited</label><label><input type="radio" name="q5" value="4"> 4. determined</label></div></div>
+                    <div class="question-box"><p class="font-bold">6.</p><div class="radio-group"><label><input type="radio" name="q6" value="1"> 1. separates</label><label><input type="radio" name="q6" value="2"> 2. excludes</label><label><input type="radio" name="q6" value="3"> 3. combines</label><label><input type="radio" name="q6" value="4"> 4. contradicts</label></div></div>
+                    <div class="question-box"><p class="font-bold">7.</p><div class="radio-group"><label><input type="radio" name="q7" value="1"> 1. monitoring</label><label><input type="radio" name="q7" value="2"> 2. monitored</label><label><input type="radio" name="q7" value="3"> 3. monitor</label><label><input type="radio" name="q7" value="4"> 4. monitors</label></div></div>
+                    <div class="question-box"><p class="font-bold">8.</p><div class="radio-group"><label><input type="radio" name="q8" value="1"> 1. However</label><label><input type="radio" name="q8" value="2"> 2. Moreover</label><label><input type="radio" name="q8" value="3"> 3. Nevertheless</label><label><input type="radio" name="q8" value="4"> 4. Although</label></div></div>
+                </div>
+
+                <div class="reading-text mt-6">
+                    <strong>Conversation 3: Technology and Communication</strong><br>
+                    <strong>Interviewer:</strong> Today we're discussing how technology has transformed communication. Dr. Martinez, what are your thoughts?<br>
+                    <strong>Dr. Martinez:</strong> Technology has revolutionized how we connect. However, I believe we're facing a paradox-we're more connected <strong>(9) _____</strong> more isolated than ever.<br>
+                    <strong>Interviewer:</strong> That's an interesting observation. Could you <strong>(10) _____</strong> on that?<br>
+                    <strong>Dr. Martinez:</strong> Certainly. Social media gives us the illusion of connection, but it often replaces deeper, meaningful interactions with superficial exchanges.<br>
+                    <strong>Interviewer:</strong> So you're suggesting that <strong>(11) _____</strong> technology can actually harm our relationships?<br>
+                    <strong>Dr. Martinez:</strong> Not exactly. Technology itself isn't the problem. It's how we use it. The key is finding balance-using technology to enhance, not replace, face-to-face communication.<br>
+                    <strong>Interviewer:</strong> What <strong>(12) _____</strong> would you give to young people growing up in this digital age?<br>
+                    <strong>Dr. Martinez:</strong> I'd say: use technology as a tool, not a substitute for real human connection.
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box"><p class="font-bold">9.</p><div class="radio-group"><label><input type="radio" name="q9" value="1"> 1. and</label><label><input type="radio" name="q9" value="2"> 2. but</label><label><input type="radio" name="q9" value="3"> 3. or</label><label><input type="radio" name="q9" value="4"> 4. yet</label></div></div>
+                    <div class="question-box"><p class="font-bold">10.</p><div class="radio-group"><label><input type="radio" name="q10" value="1"> 1. elaborate</label><label><input type="radio" name="q10" value="2"> 2. comment</label><label><input type="radio" name="q10" value="3"> 3. reflect</label><label><input type="radio" name="q10" value="4"> 4. expand</label></div></div>
+                    <div class="question-box"><p class="font-bold">11.</p><div class="radio-group"><label><input type="radio" name="q11" value="1"> 1. rather than</label><label><input type="radio" name="q11" value="2"> 2. instead of</label><label><input type="radio" name="q11" value="3"> 3. in spite of</label><label><input type="radio" name="q11" value="4"> 4. by means of</label></div></div>
+                    <div class="question-box"><p class="font-bold">12.</p><div class="radio-group"><label><input type="radio" name="q12" value="1"> 1. suggestion</label><label><input type="radio" name="q12" value="2"> 2. opinion</label><label><input type="radio" name="q12" value="3"> 3. advice</label><label><input type="radio" name="q12" value="4"> 4. idea</label></div></div>
+                </div>
+
+                <div class="reading-text mt-6">
+                    <strong>Part II: Long Conversation (Items 13-20)</strong><br>
+                    <em>Situation: Two students discussing a research project on sustainable fashion</em><br>
+                    <strong>Pim:</strong> Hey Nida, have you started working on our sustainability project yet? The deadline is only two weeks away.<br>
+                    <strong>Nida:</strong> I've done some preliminary research. I found some fascinating statistics about the fashion industry's environmental impact. Did you know it's responsible for 10% of global carbon emissions?<br>
+                    <strong>Pim:</strong> That's alarming! I had no idea it was that significant. What <strong>(13) _____</strong> have you found?<br>
+                    <strong>Nida:</strong> Well, the fast fashion model encourages consumers to buy more clothes and discard them quickly. The average person now buys 60% more clothing than 15 years ago.<br>
+                    <strong>Pim:</strong> And I assume most of these clothes end up in landfills?<br>
+                    <strong>Nida:</strong> Exactly. <strong>(14) _____</strong>, 85% of textiles end up in landfills or are incinerated. Only 15% are recycled or donated.<br>
+                    <strong>Pim:</strong> We definitely need to focus on solutions, not just problems. What are some sustainable alternatives?<br>
+                    <strong>Nida:</strong> There are several approaches. Some brands are using recycled materials, while others are implementing clothing rental services. <strong>(15) _____</strong> solution is "slow fashion" buying fewer, higher-quality items that last longer.<br>
+                    <strong>Pim:</strong> I think we should also discuss consumer behavior. After all, change requires both industry and individual action.<br>
+                    <strong>Nida:</strong> <strong>(16) _____</strong>. We could survey our classmates about their shopping habits and attitudes toward sustainable fashion.<br>
+                    <strong>Pim:</strong> Great idea! We could present our findings along with the research. How should we structure our presentation?<br>
+                    <strong>Nida:</strong> I suggest we start with the problem, then present solutions, and <strong>(17) _____</strong> with a call to action. We should also include visual aids to make the data more accessible.<br>
+                    <strong>Pim:</strong> Speaking of data, we need credible sources. Have you found <strong>(18) _____</strong> academic journals?<br>
+                    <strong>Nida:</strong> Yes, I've compiled a list of peer-reviewed articles. I'll share them with you so we can <strong>(19) _____</strong> cite our sources properly.<br>
+                    <strong>Pim:</strong> Perfect. Let's meet again on Thursday to <strong>(20) _____</strong> our progress and divide the remaining tasks.
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box"><p class="font-bold">13.</p><div class="radio-group"><label><input type="radio" name="q13" value="1"> 1. conclusions</label><label><input type="radio" name="q13" value="2"> 2. findings</label><label><input type="radio" name="q13" value="3"> 3. opinions</label><label><input type="radio" name="q13" value="4"> 4. suggestions</label></div></div>
+                    <div class="question-box"><p class="font-bold">14.</p><div class="radio-group"><label><input type="radio" name="q14" value="1"> 1. For instance</label><label><input type="radio" name="q14" value="2"> 2. In addition</label><label><input type="radio" name="q14" value="3"> 3. As a result</label><label><input type="radio" name="q14" value="4"> 4. On the contrary</label></div></div>
+                    <div class="question-box"><p class="font-bold">15.</p><div class="radio-group"><label><input type="radio" name="q15" value="1"> 1. Another</label><label><input type="radio" name="q15" value="2"> 2. The other</label><label><input type="radio" name="q15" value="3"> 3. Others</label><label><input type="radio" name="q15" value="4"> 4. Any other</label></div></div>
+                    <div class="question-box"><p class="font-bold">16.</p><div class="radio-group"><label><input type="radio" name="q16" value="1"> 1. I disagree</label><label><input type="radio" name="q16" value="2"> 2. That's questionable</label><label><input type="radio" name="q16" value="3"> 3. I couldn't agree more</label><label><input type="radio" name="q16" value="4"> 4. I beg to differ</label></div></div>
+                    <div class="question-box"><p class="font-bold">17.</p><div class="radio-group"><label><input type="radio" name="q17" value="1"> 1. begin</label><label><input type="radio" name="q17" value="2"> 2. conclude</label><label><input type="radio" name="q17" value="3"> 3. continue</label><label><input type="radio" name="q17" value="4"> 4. proceed</label></div></div>
+                    <div class="question-box"><p class="font-bold">18.</p><div class="radio-group"><label><input type="radio" name="q18" value="1"> 1. reliable</label><label><input type="radio" name="q18" value="2"> 2. available</label><label><input type="radio" name="q18" value="3"> 3. accessible</label><label><input type="radio" name="q18" value="4"> 4. flexible</label></div></div>
+                    <div class="question-box"><p class="font-bold">19.</p><div class="radio-group"><label><input type="radio" name="q19" value="1"> 1. either</label><label><input type="radio" name="q19" value="2"> 2. neither</label><label><input type="radio" name="q19" value="3"> 3. also</label><label><input type="radio" name="q19" value="4"> 4. both</label></div></div>
+                    <div class="question-box"><p class="font-bold">20.</p><div class="radio-group"><label><input type="radio" name="q20" value="1"> 1. review</label><label><input type="radio" name="q20" value="2"> 2. cancel</label><label><input type="radio" name="q20" value="3"> 3. postpone</label><label><input type="radio" name="q20" value="4"> 4. delay</label></div></div>
+                </div>
+            </div>
+
+            <!-- PART 2: READING SKILLS -->
+            <div class="part-section">
+                <h3 class="text-2xl font-bold mb-4 text-blue-900">PART 2: READING SKILLS (Items 21-60)</h3>
+                
+                <h4 class="font-bold text-lg mb-2">Part I: Advertisements (Items 21-26)</h4>
+                <!-- Enhanced Table 1 -->
+                <div class="overflow-x-auto mb-4 bg-white p-2 border rounded">
+                    <p class="text-center font-bold mb-2">Table 1: Comparison of Water Bottle Products</p>
+                    <table class="data-table">
+                        <tr><th>Feature</th><th>EcoSmart Water Bottle</th><th>PureLife Hydration System</th></tr>
+                        <tr><td>Material</td><td>Recycled stainless steel</td><td>BPA-free plastic</td></tr>
+                        <tr><td>Capacity</td><td>750ml</td><td>1 liter</td></tr>
+                        <tr><td>Insulation</td><td>24 hours cold / 12 hours hot</td><td>18 hours cold / 8 hours hot</td></tr>
+                        <tr><td>Special Feature</td><td>Built-in UV-C purification</td><td>Fruit infusion compartment</td></tr>
+                        <tr><td>Price</td><td>$45.99</td><td>$32.99</td></tr>
+                        <tr><td>Warranty</td><td>5 years</td><td>2 years</td></tr>
+                        <tr><td>Eco Rating</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐</td></tr>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box"><p class="font-bold">21. Which product offers a longer warranty period?</p><div class="radio-group"><label><input type="radio" name="q21" value="1"> 1. EcoSmart Water Bottle</label><label><input type="radio" name="q21" value="2"> 2. PureLife Hydration System</label><label><input type="radio" name="q21" value="3"> 3. Both offer the same</label><label><input type="radio" name="q21" value="4"> 4. Not mentioned</label></div></div>
+                    <div class="question-box"><p class="font-bold">22. What is a unique feature of the EcoSmart bottle?</p><div class="radio-group"><label><input type="radio" name="q22" value="1"> 1. Fruit infusion compartment</label><label><input type="radio" name="q22" value="2"> 2. UV-C purification</label><label><input type="radio" name="q22" value="3"> 3. BPA-free plastic</label><label><input type="radio" name="q22" value="4"> 4. Larger capacity</label></div></div>
+                    <div class="question-box"><p class="font-bold">23. Which statement is TRUE based on the table?</p><div class="radio-group"><label><input type="radio" name="q23" value="1"> 1. PureLife is more expensive</label><label><input type="radio" name="q23" value="2"> 2. EcoSmart is made of plastic</label><label><input type="radio" name="q23" value="3"> 3. Both keep drinks cold >12h</label><label><input type="radio" name="q23" value="4"> 4. PureLife has a better eco rating</label></div></div>
+                    <div class="question-box"><p class="font-bold">24. The word 'insulation' refers to the ability to:</p><div class="radio-group"><label><input type="radio" name="q24" value="1"> 1. filter water</label><label><input type="radio" name="q24" value="2"> 2. maintain temperature</label><label><input type="radio" name="q24" value="3"> 3. resist damage</label><label><input type="radio" name="q24" value="4"> 4. hold more liquid</label></div></div>
+                    <div class="question-box"><p class="font-bold">25. Best product for prioritizing environmental sustainability?</p><div class="radio-group"><label><input type="radio" name="q25" value="1"> 1. PureLife</label><label><input type="radio" name="q25" value="2"> 2. EcoSmart</label><label><input type="radio" name="q25" value="3"> 3. Both equally</label><label><input type="radio" name="q25" value="4"> 4. Neither</label></div></div>
+                    <div class="question-box"><p class="font-bold">26. What can be inferred about PureLife?</p><div class="radio-group"><label><input type="radio" name="q26" value="1"> 1. It is the cheaper option</label><label><input type="radio" name="q26" value="2"> 2. Better insulation</label><label><input type="radio" name="q26" value="3"> 3. Made of metal</label><label><input type="radio" name="q26" value="4"> 4. Longer warranty</label></div></div>
+                </div>
+
+                <h4 class="font-bold text-lg mt-8 mb-2">Part II: Visual Data Analysis (Items 27-32)</h4>
+                
+                <!-- Figure 1 Bar Chart -->
+                <div class="bg-white p-6 border rounded mb-4">
+                    <p class="text-center font-bold mb-4">Figure 1: Renewable Energy Capacity in Thailand (GW)</p>
+                    <div class="flex justify-center mt-6">
+                        <div class="bar-chart-wrapper">
+                            <div class="y-axis-labels">
+                                <span>90-</span>
+                                <span>80-</span>
+                                <span>70-</span>
+                                <span>60-</span>
+                                <span>50-</span>
+                            </div>
+                            <div class="bar-container"><div class="bar" style="height: 0%;"></div><div class="bar-label">2019</div></div>
+                            <div class="bar-container"><div class="bar" style="height: 30%;"></div><div class="bar-label">2020</div></div>
+                            <div class="bar-container"><div class="bar" style="height: 70%;"></div><div class="bar-label">2021</div></div>
+                            <div class="bar-container"><div class="bar" style="height: 100%;"></div><div class="bar-label">2022</div></div>
+                            <div class="bar-container"><div class="bar" style="height: 87%;"></div><div class="bar-label">2023</div></div>
+                            <div class="bar-container"><div class="bar" style="height: 57%;"></div><div class="bar-label">2024</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box"><p class="font-bold">27. Which year did capacity reach its highest point?</p><div class="radio-group"><label><input type="radio" name="q27" value="1"> 1. 2021</label><label><input type="radio" name="q27" value="2"> 2. 2022</label><label><input type="radio" name="q27" value="3"> 3. 2023</label><label><input type="radio" name="q27" value="4"> 4. 2024</label></div></div>
+                    <div class="question-box"><p class="font-bold">28. Approximate increase from 2019 to 2022?</p><div class="radio-group"><label><input type="radio" name="q28" value="1"> 1. 45 GW</label><label><input type="radio" name="q28" value="2"> 2. 46 GW</label><label><input type="radio" name="q28" value="3"> 3. 91 GW</label><label><input type="radio" name="q28" value="4"> 4. 136 GW</label></div></div>
+                    <div class="question-box"><p class="font-bold">29. Best description of the trend?</p><div class="radio-group"><label><input type="radio" name="q29" value="1"> 1. Steadily increased every year</label><label><input type="radio" name="q29" value="2"> 2. Peaked in 2022 then declined</label><label><input type="radio" name="q29" value="3"> 3. Remained constant</label><label><input type="radio" name="q29" value="4"> 4. Decreased significantly in 2024</label></div></div>
+                    <div class="question-box"><p class="font-bold">30. Largest increase observed between which years?</p><div class="radio-group"><label><input type="radio" name="q30" value="1"> 1. 2019-2020</label><label><input type="radio" name="q30" value="2"> 2. 2020-2021</label><label><input type="radio" name="q30" value="3"> 3. 2021-2022</label><label><input type="radio" name="q30" value="4"> 4. 2023-2024</label></div></div>
+                    <div class="question-box"><p class="font-bold">31. Estimate for 2025 if trend continued?</p><div class="radio-group"><label><input type="radio" name="q31" value="1"> 1. Below 70 GW</label><label><input type="radio" name="q31" value="2"> 2. Between 70-80 GW</label><label><input type="radio" name="q31" value="3"> 3. Between 80-90 GW</label><label><input type="radio" name="q31" value="4"> 4. Above 90 GW</label></div></div>
+                    <div class="question-box"><p class="font-bold">32. The data suggests Thailand's commitment has been:</p><div class="radio-group"><label><input type="radio" name="q32" value="1"> 1. declining</label><label><input type="radio" name="q32" value="2"> 2. inconsistent</label><label><input type="radio" name="q32" value="3"> 3. growing significantly</label><label><input type="radio" name="q32" value="4"> 4. stagnant</label></div></div>
+                </div>
+
+                <h4 class="font-bold text-lg mt-8 mb-2">Part III: News Report (Items 33-38)</h4>
+                <div class="reading-text text-sm">
+                    <strong>Thailand's Digital Economy Surpasses Expectations</strong><br>
+                    (1) Thailand's digital economy has grown faster than anticipated, according to a recent report by the Digital Economy Promotion Agency (DEPA). The sector contributed approximately 17% to the country's GDP in 2024, exceeding the government's target of 15% and marking a significant milestone in the nation's economic transformation. (2) The report attributes this growth to several key factors, including increased smartphone penetration, expanded internet access in rural areas, and a surge in e-commerce activities. During the pandemic, many traditional businesses were forced to adapt to digital platforms, a shift that has proven to be permanent rather than temporary. (3) "We've seen remarkable resilience and innovation from Thai entrepreneurs," said Dr. Nuttapon Nimmanphatcharin, DEPA's director-general. "Small and medium enterprises (SMEs) that embraced digital transformation have not only survived but thrived in this new landscape." (4) The e-commerce sector has been particularly impressive, with online retail sales growing by 35% year-over-year. Food delivery services, digital payments, and online education platforms have also experienced substantial growth. Thailand now ranks second in Southeast Asia for digital consumer spending, behind only Singapore. (5) However, challenges remain. The report highlights a significant digital skills gap, with many workers lacking the technical competencies needed for the digital economy. Additionally, cybersecurity concerns have increased as more transactions move online. (6) The government has responded with several initiatives, including digital literacy programs for students and adults, incentives for technology startups, and enhanced cybersecurity measures. The goal is to ensure that the benefits of digital transformation are shared across all segments of society. (7) Looking ahead, experts predict that artificial intelligence and automation will drive the next phase of growth. "The digital economy is still in its early stages," noted Dr. Nuttapon. "With continued investment in education and infrastructure, Thailand is well-positioned to become a regional digital hub."
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box"><p class="font-bold">33. Main topic of the news report?</p><div class="radio-group"><label><input type="radio" name="q33" value="1"> 1. Ranking in SE Asia</label><label><input type="radio" name="q33" value="2"> 2. Growth of digital economy</label><label><input type="radio" name="q33" value="3"> 3. Govt initiatives</label><label><input type="radio" name="q33" value="4"> 4. Cybersecurity</label></div></div>
+                    <div class="question-box"><p class="font-bold">34. What % of GDP did digital economy contribute in 2024?</p><div class="radio-group"><label><input type="radio" name="q34" value="1"> 1. 15%</label><label><input type="radio" name="q34" value="2"> 2. 17%</label><label><input type="radio" name="q34" value="3"> 3. 35%</label><label><input type="radio" name="q34" value="4"> 4. 50%</label></div></div>
+                    <div class="question-box"><p class="font-bold">35. 'resilience' in paragraph 3 is closest in meaning to:</p><div class="radio-group"><label><input type="radio" name="q35" value="1"> 1. resistance</label><label><input type="radio" name="q35" value="2"> 2. rigidity</label><label><input type="radio" name="q35" value="3"> 3. adaptability</label><label><input type="radio" name="q35" value="4"> 4. reluctance</label></div></div>
+                    <div class="question-box"><p class="font-bold">36. NOT mentioned as a factor for growth?</p><div class="radio-group"><label><input type="radio" name="q36" value="1"> 1. Smartphone usage</label><label><input type="radio" name="q36" value="2"> 2. Expanded internet</label><label><input type="radio" name="q36" value="3"> 3. Foreign investment</label><label><input type="radio" name="q36" value="4"> 4. E-commerce</label></div></div>
+                    <div class="question-box"><p class="font-bold">37. Thailand ranks ___ in SE Asia for consumer spending.</p><div class="radio-group"><label><input type="radio" name="q37" value="1"> 1. first</label><label><input type="radio" name="q37" value="2"> 2. second</label><label><input type="radio" name="q37" value="3"> 3. third</label><label><input type="radio" name="q37" value="4"> 4. fourth</label></div></div>
+                    <div class="question-box"><p class="font-bold">38. What challenge does the report identify?</p><div class="radio-group"><label><input type="radio" name="q38" value="1"> 1. Lack of smartphones</label><label><input type="radio" name="q38" value="2"> 2. Digital skills gap</label><label><input type="radio" name="q38" value="3"> 3. Insufficient platforms</label><label><input type="radio" name="q38" value="4"> 4. Low internet access</label></div></div>
+                </div>
+
+                <h4 class="font-bold text-lg mt-8 mb-2">Part IV: General Articles (Items 39-50)</h4>
+                <div class="reading-text text-sm mb-4">
+                    <strong>Article 1: The Science of Habit Formation</strong><br>
+                    (1) Habits shape much of our daily lives, from the moment we wake up until we go to sleep. Scientists estimate that approximately 40% of our daily actions are not conscious decisions but habits-automatic behaviors triggered by specific cues in our environment. (2) Understanding how habits form is crucial for anyone seeking personal development. According to research from MIT, every habit follows a three-step loop: cue, routine, and reward. The cue is a trigger that tells your brain to go into automatic mode. The routine is the behavior itself. The reward helps your brain determine whether this loop is worth remembering. (3) The basal ganglia, a region deep within the brain, plays a central role in habit formation. When a behavior is repeated consistently, neural pathways in this region become stronger, making the behavior more automatic. This explains why habits are so difficult to break they are literally wired into our brains. (4) However, the good news is that habits can be changed. The key is not to eliminate a habit but to replace it. By keeping the same cue and reward but changing the routine, you can transform unhealthy habits into beneficial ones. For example, if you habitually snack while watching television, you could replace the snacking routine with drinking herbal tea or doing light stretches. (5) The time required to form a new habit varies widely depending on the complexity of the behavior. A famous study from University College London found that it takes an average of 66 days for a new behavior to become automatic, though this can range from 18 to 254 days. (6) Environmental design is another powerful tool for habit formation. By making desired behaviors easier to perform and unwanted behaviors more difficult, you can shape your habits through your surroundings. For instance, keeping healthy snacks visible and accessible while storing junk food out of sight makes healthy eating more convenient. (7) The implications of habit science extend beyond personal development. Organizations are applying these principles to improve workplace productivity and employee well-being. Schools are incorporating habit formation strategies into their curricula to help students develop effective study practices. (8) Understanding the science of habits empowers us to take control of our behaviors. Rather than being passive recipients of our habits, we can actively design them to support our goals and values. As the ancient philosopher Aristotle noted, "We are what we repeatedly do. Excellence, then, is not an act, but a habit."
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="question-box"><p class="font-bold">39. Main idea of the article?</p><div class="radio-group"><label><input type="radio" name="q39" value="1"> 1. Habits are impossible to change</label><label><input type="radio" name="q39" value="2"> 2. Understanding habits improves lives</label><label><input type="radio" name="q39" value="3"> 3. All actions are unconscious</label><label><input type="radio" name="q39" value="4"> 4. Brain cannot form new habits</label></div></div>
+                    <div class="question-box"><p class="font-bold">40. Percentage of daily actions that are habits?</p><div class="radio-group"><label><input type="radio" name="q40" value="1"> 1. 20%</label><label><input type="radio" name="q40" value="2"> 2. 40%</label><label><input type="radio" name="q40" value="3"> 3. 60%</label><label><input type="radio" name="q40" value="4"> 4. 80%</label></div></div>
+                    <div class="question-box"><p class="font-bold">41. Three-step habit loop consists of:</p><div class="radio-group"><label><input type="radio" name="q41" value="1"> 1. trigger, action, consequence</label><label><input type="radio" name="q41" value="2"> 2. cue, routine, reward</label><label><input type="radio" name="q41" value="3"> 3. stimulus, response, outcome</label><label><input type="radio" name="q41" value="4"> 4. signal, behavior, benefit</label></div></div>
+                    <div class="question-box"><p class="font-bold">42. Average time for new behavior to become automatic?</p><div class="radio-group"><label><input type="radio" name="q42" value="1"> 1. 18 days</label><label><input type="radio" name="q42" value="2"> 2. 66 days</label><label><input type="radio" name="q42" value="3"> 3. 254 days</label><label><input type="radio" name="q42" value="4"> 4. One year</label></div></div>
+                    <div class="question-box"><p class="font-bold">43. Best way to change a habit?</p><div class="radio-group"><label><input type="radio" name="q43" value="1"> 1. eliminate completely</label><label><input type="radio" name="q43" value="2"> 2. replace routine</label><label><input type="radio" name="q43" value="3"> 3. avoid cues</label><label><input type="radio" name="q43" value="4"> 4. wait naturally</label></div></div>
+                    <div class="question-box"><p class="font-bold">44. Role of basal ganglia?</p><div class="radio-group"><label><input type="radio" name="q44" value="1"> 1. prevents habits</label><label><input type="radio" name="q44" value="2"> 2. stores memories</label><label><input type="radio" name="q44" value="3"> 3. strengthens neural pathways</label><label><input type="radio" name="q44" value="4"> 4. controls decisions</label></div></div>
+                </div>
+
+                <h4 class="font-bold text-lg mt-8 mb-4">Article 2: The Psychology of Decision Making</h4>
+                
+                <!-- Figure 2 Flowchart -->
+                <div class="bg-white p-4 border rounded mb-6">
+                    <p class="text-center font-bold mb-4">Figure 2: Decision-Making Process</p>
+                    <div class="flex justify-center items-center gap-2 md:gap-4 text-sm">
+                        <div class="flowchart-node flowchart-rounded">Start</div>
+                        <div class="text-blue-900 font-bold text-xl">&#8594;</div>
+                        <div class="flowchart-node">Analyze</div>
+                        <div class="text-blue-900 font-bold text-xl">&#8594;</div>
+                        <div class="flowchart-node">Decide</div>
+                        <div class="text-blue-900 font-bold text-xl">&#8594;</div>
+                        <div class="flowchart-node flowchart-rounded">End</div>
+                    </div>
+                </div>
+
+                <div class="reading-text text-sm mb-4">
+                    (1) Every day, humans make thousands of decisions, from trivial choices like what to eat for breakfast to consequential ones like career changes. Understanding the psychology behind decision-making can help us make better choices and avoid common cognitive traps. (2) Psychologists distinguish between two systems of thinking: System 1, which is fast, automatic, and emotional; and System 2, which is slow, deliberate, and logical. Most daily decisions are handled by System 1, operating on intuition and heuristics-mental shortcuts that usually serve us well but can lead to errors. (3) One common cognitive bias is "anchoring," where the first piece of information we receive heavily influences subsequent judgments. In negotiations, for example, the initial price offered tends to anchor the entire discussion, even if that price is arbitrary. (4) Another pervasive bias is "confirmation bias," the tendency to search for and favor information that confirms our existing beliefs. This bias can lead to poor decisions because we fail to consider contradictory evidence that might lead to better outcomes. (5) The "sunk cost fallacy" causes people to continue investing in a failing endeavor simply because they have already invested significant resources. Understanding this bias can help us recognize when to abandon unproductive projects. (6) Decision fatigue is another important phenomenon. As we make more decisions throughout the day, our cognitive resources become depleted, leading to poorer choices or decision avoidance. This is why many successful leaders simplify their daily routines and minimize trivial decisions. (7) To improve decision-making, experts recommend strategies such as: taking time for important decisions, seeking diverse perspectives, considering the opposite of your initial inclination, and using structured frameworks like cost-benefit analysis. (8) Ultimately, good decision-making is a skill that can be developed with practice and awareness. By understanding our cognitive limitations, we can implement systems and processes that lead to better outcomes in both personal and professional contexts.
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="question-box"><p class="font-bold">45. System 1 thinking is:</p><div class="radio-group"><label><input type="radio" name="q45" value="1"> 1. slow</label><label><input type="radio" name="q45" value="2"> 2. fast and automatic</label><label><input type="radio" name="q45" value="3"> 3. purely logical</label><label><input type="radio" name="q45" value="4"> 4. always accurate</label></div></div>
+                    <div class="question-box"><p class="font-bold">46. What is 'anchoring bias'?</p><div class="radio-group"><label><input type="radio" name="q46" value="1"> 1. Focus on recent</label><label><input type="radio" name="q46" value="2"> 2. Influenced by first info</label><label><input type="radio" name="q46" value="3"> 3. Emotion based</label><label><input type="radio" name="q46" value="4"> 4. Avoiding risks</label></div></div>
+                    <div class="question-box"><p class="font-bold">47. 'Sunk cost fallacy' refers to:</p><div class="radio-group"><label><input type="radio" name="q47" value="1"> 1. investing in profitable projects</label><label><input type="radio" name="q47" value="2"> 2. continuing to invest in failing endeavors</label><label><input type="radio" name="q47" value="3"> 3. calculating costs accurately</label><label><input type="radio" name="q47" value="4"> 4. avoiding all investments</label></div></div>
+                    <div class="question-box"><p class="font-bold">48. What happens during 'decision fatigue'?</p><div class="radio-group"><label><input type="radio" name="q48" value="1"> 1. People make better decisions</label><label><input type="radio" name="q48" value="2"> 2. Cognitive resources become depleted</label><label><input type="radio" name="q48" value="3"> 3. More decisions are made</label><label><input type="radio" name="q48" value="4"> 4. Energy levels increase</label></div></div>
+                    <div class="question-box"><p class="font-bold">49. Which is NOT recommended for improving decision-making?</p><div class="radio-group"><label><input type="radio" name="q49" value="1"> 1. Taking time</label><label><input type="radio" name="q49" value="2"> 2. Seeking diverse perspectives</label><label><input type="radio" name="q49" value="3"> 3. Making quick emotional decisions</label><label><input type="radio" name="q49" value="4"> 4. Using structured frameworks</label></div></div>
+                    <div class="question-box"><p class="font-bold">50. Main purpose of article?</p><div class="radio-group"><label><input type="radio" name="q50" value="1"> 1. Criticize human decision-making</label><label><input type="radio" name="q50" value="2"> 2. Explain biases & suggest improvements</label><label><input type="radio" name="q50" value="3"> 3. Promote a specific method</label><label><input type="radio" name="q50" value="4"> 4. Compare cultures' decision-making</label></div></div>
+                </div>
+
+                <h4 class="font-bold text-lg mt-8 mb-2">Part V: Cloze Passage (Items 51-60)</h4>
+                <div class="reading-text text-sm">
+                    <strong>Urban Farming: Growing Food in Cities</strong><br>
+                    Urban farming has emerged as a <strong>(51)</strong> solution to food security challenges in densely populated areas. By utilizing rooftops, balconies, and vacant lots, city dwellers are transforming concrete jungles into productive green spaces. This practice not only provides fresh produce but also <strong>(52)</strong> environmental benefits such as improved air quality and reduced urban heat. One of the most significant advantages of urban farming is the reduction in food miles the distance food travels from farm to consumer. <strong>(53)</strong>, produce grown in urban gardens can reach consumers within hours of harvest, ensuring maximum freshness and nutritional value. This contrasts <strong>(54)</strong> conventional agriculture, where food may travel thousands of kilometers before reaching supermarket shelves. However, urban farming faces <strong>(55)</strong> challenges. Limited space, soil contamination, and water scarcity can make urban agriculture difficult. <strong>(56)</strong> these obstacles, innovative solutions have emerged. Hydroponic systems, which grow plants without soil, have become increasingly popular in urban settings where land is scarce. The social benefits of urban farming should not be <strong>(57)</strong>. Community gardens bring neighbors together, creating social bonds that might not <strong>(58)</strong> form in urban environments. Schools are also incorporating garden programs into their curricula, teaching children about nutrition, biology, and environmental stewardship. For urban farming to reach its full potential, policy support is essential. Cities around the world are <strong>(59)</strong> recognizing this and implementing supportive regulations. <strong>(60)</strong> these efforts continue, urban farming will play an increasingly important role in sustainable food systems.
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-2">
+                    <div class="question-box"><p class="font-bold">51.</p><select name="q51"><option value="">--</option><option value="1">1. promising</option><option value="2">2. dangerous</option><option value="3">3. traditional</option><option value="4">4. complicated</option></select></div>
+                    <div class="question-box"><p class="font-bold">52.</p><select name="q52"><option value="">--</option><option value="1">1. takes</option><option value="2">2. offers</option><option value="3">3. demands</option><option value="4">4. requires</option></select></div>
+                    <div class="question-box"><p class="font-bold">53.</p><select name="q53"><option value="">--</option><option value="1">1. However</option><option value="2">2. Therefore</option><option value="3">3. Moreover</option><option value="4">4. Nevertheless</option></select></div>
+                    <div class="question-box"><p class="font-bold">54.</p><select name="q54"><option value="">--</option><option value="1">1. to</option><option value="2">2. with</option><option value="3">3. for</option><option value="4">4. against</option></select></div>
+                    <div class="question-box"><p class="font-bold">55.</p><select name="q55"><option value="">--</option><option value="1">1. few</option><option value="2">2. several</option><option value="3">3. no</option><option value="4">4. minor</option></select></div>
+                    <div class="question-box"><p class="font-bold">56.</p><select name="q56"><option value="">--</option><option value="1">1. Despite</option><option value="2">2. Because of</option><option value="3">3. In addition to</option><option value="4">4. As a result of</option></select></div>
+                    <div class="question-box"><p class="font-bold">57.</p><select name="q57"><option value="">--</option><option value="1">1. exaggerated</option><option value="2">2. overlooked</option><option value="3">3. emphasized</option><option value="4">4. mentioned</option></select></div>
+                    <div class="question-box"><p class="font-bold">58.</p><select name="q58"><option value="">--</option><option value="1">1. otherwise</option><option value="2">2. similarly</option><option value="3">3. consequently</option><option value="4">4. alternatively</option></select></div>
+                    <div class="question-box"><p class="font-bold">59.</p><select name="q59"><option value="">--</option><option value="1">1. reluctantly</option><option value="2">2. increasingly</option><option value="3">3. slowly</option><option value="4">4. temporarily</option></select></div>
+                    <div class="question-box"><p class="font-bold">60.</p><select name="q60"><option value="">--</option><option value="1">1. Although</option><option value="2">2. If</option><option value="3">3. Unless</option><option value="4">4. While</option></select></div>
+                </div>
+            </div>
+
+            <!-- PART 3: WRITING SKILLS -->
+            <div class="part-section">
+                <h3 class="text-2xl font-bold mb-4 text-blue-900">PART 3: WRITING SKILLS & GRAMMAR (Items 61-80)</h3>
+                
+                <h4 class="font-bold text-lg mb-2">Part I: Grammar and Usage (61-70)</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box"><p>61. The committee ___ a decision yet, but they are expected to tomorrow.</p><select name="q61"><option value="">--</option><option value="1">1. hasn't made</option><option value="2">2. haven't made</option><option value="3">3. didn't make</option><option value="4">4. doesn't make</option></select></div>
+                    <div class="question-box"><p>62. If I had known about the traffic, I ___ earlier.</p><select name="q62"><option value="">--</option><option value="1">1. would leave</option><option value="2">2. would have left</option><option value="3">3. will leave</option><option value="4">4. had left</option></select></div>
+                    <div class="question-box"><p>63. Neither the students nor the teacher ___ aware of the schedule change.</p><select name="q63"><option value="">--</option><option value="1">1. was</option><option value="2">2. were</option><option value="3">3. are</option><option value="4">4. have been</option></select></div>
+                    <div class="question-box"><p>64. The research paper, ___ was published last month, has received attention.</p><select name="q64"><option value="">--</option><option value="1">1. that</option><option value="2">2. which</option><option value="3">3. who</option><option value="4">4. what</option></select></div>
+                    <div class="question-box"><p>65. It is essential that every applicant ___ the form completely.</p><select name="q65"><option value="">--</option><option value="1">1. fills</option><option value="2">2. fill</option><option value="3">3. filling</option><option value="4">4. filled</option></select></div>
+                    <div class="question-box"><p>66. The company reported a 20% increase, ___ was higher than expected.</p><select name="q66"><option value="">--</option><option value="1">1. that</option><option value="2">2. which</option><option value="3">3. what</option><option value="4">4. who</option></select></div>
+                    <div class="question-box"><p>67. By the time you arrive, we ___ the presentation.</p><select name="q67"><option value="">--</option><option value="1">1. will finish</option><option value="2">2. will have finished</option><option value="3">3. finished</option><option value="4">4. have finished</option></select></div>
+                    <div class="question-box"><p>68. ___ the weather improves, the event will be postponed.</p><select name="q68"><option value="">--</option><option value="1">1. Unless</option><option value="2">2. If</option><option value="3">3. When</option><option value="4">4. Because</option></select></div>
+                    <div class="question-box"><p>69. The new policy requires that all employees ___ safety training.</p><select name="q69"><option value="">--</option><option value="1">1. attend</option><option value="2">2. attends</option><option value="3">3. attended</option><option value="4">4. attending</option></select></div>
+                    <div class="question-box"><p>70. She is one of the most ___ scientists in her field.</p><select name="q70"><option value="">--</option><option value="1">1. respecting</option><option value="2">2. respected</option><option value="3">3. respect</option><option value="4">4. respects</option></select></div>
+                </div>
+
+                <h4 class="font-bold text-lg mt-8 mb-2">Part II: Error Identification (71-75) - Identify the error</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box"><p>71. The number of students <u>who</u> are enrolled in the course <u>have</u> increased <u>significantly</u>.</p><select name="q71"><option value="">--</option><option value="1">1. who</option><option value="2">2. are</option><option value="3">3. have</option><option value="4">4. significantly</option></select></div>
+                    <div class="question-box"><p>72. <u>Despite</u> the rain, the outdoor concert <u>was</u> attended by <u>thousand</u> of <u>enthusiastic</u> fans.</p><select name="q72"><option value="">--</option><option value="1">1. Despite</option><option value="2">2. was</option><option value="3">3. thousand</option><option value="4">4. enthusiastic</option></select></div>
+                    <div class="question-box"><p>73. The proposal <u>that</u> the committee <u>rejected it</u> <u>contained</u> several <u>innovative</u> ideas.</p><select name="q73"><option value="">--</option><option value="1">1. that</option><option value="2">2. rejected it</option><option value="3">3. contained</option><option value="4">4. innovative</option></select></div>
+                    <div class="question-box"><p>74. <u>Having finished</u> the assignment, the students <u>were</u> allowed <u>leaving</u> the <u>classroom</u> early.</p><select name="q74"><option value="">--</option><option value="1">1. Having finished</option><option value="2">2. were</option><option value="3">3. leaving</option><option value="4">4. classroom</option></select></div>
+                    <div class="question-box"><p>75. The manager <u>suggested</u> that the employees <u>should take</u> a break <u>before</u> <u>continuing</u> their work.</p><select name="q75"><option value="">--</option><option value="1">1. suggested</option><option value="2">2. should take</option><option value="3">3. before</option><option value="4">4. continuing</option></select></div>
+                </div>
+
+                <h4 class="font-bold text-lg mt-8 mb-2">Part III: Paragraph Organization (76-80)</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="question-box">
+                        <p class="text-sm">76. A. This renewable energy source harnesses the power of moving water.<br>B. Hydropower has been used for centuries.<br>C. Today, it remains one of the most widely used forms of renewable energy.<br>D. The process involves directing water flow through turbines.</p>
+                        <select name="q76"><option value="">--</option><option value="1">1. A-B-C-D</option><option value="2">2. B-A-D-C</option><option value="3">3. B-C-A-D</option><option value="4">4. A-D-B-C</option></select>
+                    </div>
+                    <div class="question-box">
+                        <p class="text-sm">77. A. Effective time management begins with identifying priorities.<br>B. Once priorities are clear, you can allocate your time.<br>C. This systematic approach helps ensure important tasks are completed.<br>D. Many people struggle with productivity because they lack structure.</p>
+                        <select name="q77"><option value="">--</option><option value="1">1. A-B-C-D</option><option value="2">2. D-A-B-C</option><option value="3">3. D-B-A-C</option><option value="4">4. A-C-B-D</option></select>
+                    </div>
+                    <div class="question-box">
+                        <p class="text-sm">78. A. As a result, biodiversity has declined dramatically.<br>B. Habitat destruction is one of the primary threats to wildlife.<br>C. Conservation efforts aim to protect natural areas.<br>D. Human activities continue to fragment habitats.</p>
+                        <select name="q78"><option value="">--</option><option value="1">1. B-D-A-C</option><option value="2">2. B-A-D-C</option><option value="3">3. A-B-D-C</option><option value="4">4. D-B-A-C</option></select>
+                    </div>
+                    <div class="question-box">
+                        <p class="text-sm">79. A. This makes critical thinking an essential skill.<br>B. In today's digital age, we are bombarded with info.<br>C. Without the ability to evaluate this objectively, we risk being misled.<br>D. Not all of this information is accurate, however.</p>
+                        <select name="q79"><option value="">--</option><option value="1">1. B-D-C-A</option><option value="2">2. B-C-D-A</option><option value="3">3. A-B-C-D</option><option value="4">4. C-A-B-D</option></select>
+                    </div>
+                    <div class="question-box">
+                        <p class="text-sm">80. A. Regular exercise, therefore, should be an integral part.<br>B. Studies have shown physical activity improves cognitive function.<br>C. Exercise also releases endorphins, elevating mood.<br>D. The benefits of exercise extend far beyond physical health.</p>
+                        <select name="q80"><option value="">--</option><option value="1">1. D-B-C-A</option><option value="2">2. D-A-B-C</option><option value="3">3. A-D-B-C</option><option value="4">4. B-C-D-A</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button type="button" onclick="submitExam()" class="bg-blue-900 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-xl shadow-lg transition duration-200">
+                    Submit Exam & Generate Academic Report
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Interactive Results Dashboard (Hidden by Default) -->
+    <div class="exam-container hidden" id="resultsDashboard">
+        <h2 class="text-3xl font-bold mb-6 text-center text-blue-900">TCAS Grade 12 - Diagnostic Dashboard</h2>
+        
+        <div class="bg-blue-50 border border-blue-200 rounded p-6 mb-8 text-center">
+            <p class="text-2xl">Final Score: <strong id="uiScoreText"></strong></p>
+            <p class="text-lg text-gray-700 mt-2">Performance Tier: <strong id="uiTierText"></strong></p>
+        </div>
+
+        <h3 class="text-xl font-bold mb-4 text-blue-900 border-b border-gray-300 pb-2">1. Performance Summary</h3>
+        <div class="overflow-x-auto mb-8">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Items</th>
+                        <th>Points</th>
+                        <th>% of Exam</th>
+                        <th>Target (80%)</th>
+                        <th>Your Score</th>
+                    </tr>
+                </thead>
+                <tbody id="uiSummaryTableBody">
+                    <!-- Populated via JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="text-xl font-bold mb-4 text-blue-900 border-b border-gray-300 pb-2">2. Expected Score Distribution & Study Recommendations</h3>
+        <p class="text-sm italic mb-4 text-gray-600">Note: This practice paper is designed to identify the top 20 performers (80% or above) from approximately 5,000 candidates.</p>
+        
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-8 bg-white p-6 border rounded shadow-sm">
+            <div class="text-center">
+                <p class="font-bold mb-2">Figure 3: Score Distribution (n=5,000)</p>
+                <div class="pie-chart mx-auto shadow-sm"></div>
+            </div>
+            <div class="flex-1 w-full">
+                <table class="data-table text-sm">
+                    <thead>
+                        <tr>
+                            <th>Score Range</th>
+                            <th>Level</th>
+                            <th>Recommendations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="inline-block w-3 h-3 bg-[#dbeafe] mr-2"></span>90-100%</td><td>Advanced</td><td>Focus on specialized vocabulary and academic writing</td></tr>
+                        <tr><td><span class="inline-block w-3 h-3 bg-[#93c5fd] mr-2"></span>80-89%</td><td>Proficient</td><td>Refine skills through practice tests and advanced materials</td></tr>
+                        <tr><td><span class="inline-block w-3 h-3 bg-[#3b82f6] mr-2"></span>70-79%</td><td>Intermediate</td><td>Strengthen weak areas identified in section analysis</td></tr>
+                        <tr><td><span class="inline-block w-3 h-3 bg-[#1e40af] mr-2"></span>Below 60-69%</td><td>Basic/Developing</td><td>Systematic grammar review; foundation building required</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <p class="mb-4 text-green-700 font-bold">Your detailed Word Document (.doc) report has been downloaded!</p>
+            <button type="button" onclick="location.reload()" class="bg-gray-600 hover:bg-gray-800 text-white py-2 px-6 rounded transition duration-200">
+                Retake Examination
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let timeRemaining = 60 * 60; // 60 minutes in seconds
+        const timerDisplay = document.getElementById('timerDisplay');
+        let timerInterval;
+
+        function updateTimer() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeRemaining <= 300) {
+                timerDisplay.style.backgroundColor = '#991b1b'; 
+                timerDisplay.classList.add('animate-pulse');
+            }
+
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! The exam will now be submitted.");
+                submitExam();
+            }
+            timeRemaining--;
+        }
+
+        timerInterval = setInterval(updateTimer, 1000);
+
+        const answerKey = {
+            q1: "3", q2: "2", q3: "3", q4: "1", q5: "2", q6: "3", q7: "1", q8: "2", q9: "4", q10: "1",
+            q11: "2", q12: "3", q13: "2", q14: "1", q15: "1", q16: "3", q17: "2", q18: "1", q19: "4", q20: "1",
+            q21: "1", q22: "2", q23: "3", q24: "2", q25: "2", q26: "1", q27: "2", q28: "2", q29: "2", q30: "3",
+            q31: "3", q32: "3", q33: "2", q34: "2", q35: "3", q36: "3", q37: "2", q38: "2", q39: "2", q40: "2",
+            q41: "2", q42: "2", q43: "2", q44: "3", q45: "2", q46: "2", q47: "2", q48: "2", q49: "3", q50: "2",
+            q51: "1", q52: "2", q53: "3", q54: "2", q55: "2", q56: "1", q57: "2", q58: "1", q59: "2", q60: "2",
+            q61: "1", q62: "2", q63: "1", q64: "2", q65: "2", q66: "2", q67: "2", q68: "1", q69: "1", q70: "2",
+            q71: "3", q72: "3", q73: "2", q74: "3", q75: "2", q76: "2", q77: "1", q78: "2", q79: "1", q80: "1"
+        };
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            const form = document.getElementById('examForm');
+            // Using FormData captures all input types properly and resolves previous duplicate DOM issues
+            const formData = new FormData(form);
+            const studentName = document.getElementById('studentName').value || "Unnamed Student";
+            
+            let totalScore = 0;
+            const totalQuestions = 80;
+            let itemAnalysis = [];
+            
+            let sectionScores = {
+                Part1: { score: 0, total: 20, points: 25, pointsTotal: 25, name: "Listening & Speaking Skills" },
+                Part2: { score: 0, total: 40, points: 50, pointsTotal: 50, name: "Reading Skills" },
+                Part3: { score: 0, total: 20, points: 25, pointsTotal: 25, name: "Writing Skills & Grammar" }
+            };
+
+            for (let i = 1; i <= 80; i++) {
+                const key = 'q' + i;
+                let userAnswer = formData.get(key); // Automatically extracts the checked radio or selected dropdown option
+                if (!userAnswer) userAnswer = "";
+
+                let isCorrect = (userAnswer === answerKey[key]);
+                if (isCorrect) {
+                    totalScore++;
+                    if (i <= 20) { sectionScores.Part1.score++; }
+                    else if (i <= 60) { sectionScores.Part2.score++; }
+                    else { sectionScores.Part3.score++; }
+                }
+
+                itemAnalysis.push({ q: i, user: userAnswer || "[No Answer]", correct: answerKey[key], result: isCorrect ? "Correct" : "Incorrect" });
+            }
+
+            // Calculate exact weighted points (1.25 per question overall)
+            const totalPointsScored = totalScore * 1.25;
+
+            // Update Dashboard UI
+            document.getElementById('examContainer').classList.add('hidden');
+            document.getElementById('resultsDashboard').classList.remove('hidden');
+            
+            const overallPercent = Math.round((totalScore/totalQuestions)*100);
+            let performanceTier = overallPercent >= 90 ? "Advanced" : overallPercent >= 80 ? "Proficient" : overallPercent >= 70 ? "Intermediate" : overallPercent >= 60 ? "Basic" : "Developing";
+
+            document.getElementById('uiScoreText').innerText = `${totalPointsScored} / 100 Points (${overallPercent}%)`;
+            document.getElementById('uiTierText').innerText = performanceTier;
+
+            // Populate Table
+            document.getElementById('uiSummaryTableBody').innerHTML = `
+                <tr><td>Part 1: ${sectionScores.Part1.name}</td><td>1-20</td><td>25</td><td>25%</td><td>20 points</td><td class="font-bold text-blue-900">${sectionScores.Part1.score * 1.25}</td></tr>
+                <tr><td>Part 2: ${sectionScores.Part2.name}</td><td>21-60</td><td>50</td><td>50%</td><td>40 points</td><td class="font-bold text-blue-900">${sectionScores.Part2.score * 1.25}</td></tr>
+                <tr><td>Part 3: ${sectionScores.Part3.name}</td><td>61-80</td><td>25</td><td>25%</td><td>20 points</td><td class="font-bold text-blue-900">${sectionScores.Part3.score * 1.25}</td></tr>
+                <tr class="bg-blue-50"><td><strong>Total</strong></td><td><strong>80</strong></td><td><strong>100</strong></td><td><strong>100%</strong></td><td><strong>80 points</strong></td><td class="font-bold text-blue-900 text-lg">${totalPointsScored}</td></tr>
+            `;
+
+            generateWordDocument(studentName, totalPointsScored, overallPercent, sectionScores, itemAnalysis, performanceTier);
+        }
+
+        function generateWordDocument(studentName, totalPoints, overallPercent, sectionScores, itemAnalysis, performanceTier) {
+            let strengthsHtml = "";
+            let weaknessesHtml = "";
+            let improvementsHtml = "";
+
+            for (const [key, data] of Object.entries(sectionScores)) {
+                let percent = (data.score / data.total) * 100;
+                
+                if (percent >= 80) { 
+                    strengthsHtml += `<li><strong>${data.name}</strong> (${percent.toFixed(1)}%) - Excellent mastery. Demonstrates strong readiness for advanced academic programs.</li>`;
+                } else if (percent < 60) {
+                    weaknessesHtml += `<li><strong>${data.name}</strong> (${percent.toFixed(1)}%) - Requires foundational reinforcement and rigorous review.</li>`;
+                    
+                    if(key === "Part1") improvementsHtml += `<li><strong>Listening/Speaking:</strong> Expand vocabulary and study authentic dialogues. Focus on understanding implied meaning and subtext in professional settings.</li>`;
+                    if(key === "Part2") improvementsHtml += `<li><strong>Reading:</strong> Practice identifying author's purpose, summarizing text, and interpreting complex charts/graphs systematically.</li>`;
+                    if(key === "Part3") improvementsHtml += `<li><strong>Writing/Grammar:</strong> Review advanced syntax (subjunctive mood, conditionals). Work on error identification techniques and cohesive devices for paragraph organization.</li>`;
+                } else {
+                    improvementsHtml += `<li><strong>${data.name}</strong> (${percent.toFixed(1)}%) - Solid proficiency. Continue exposing yourself to advanced materials and practice tests to push past the 80% mark.</li>`;
+                }
+            }
+
+            if(!strengthsHtml) strengthsHtml = "<li>No significant strengths (above 80%) recorded. Dedicated review is required.</li>";
+            if(!weaknessesHtml) weaknessesHtml = "<li>No critical weaknesses (below 60%) recorded. Solid overall performance.</li>";
+
+            let tableRows = "";
+            itemAnalysis.forEach((item, index) => {
+                let color = item.result === "Correct" ? "green" : "red";
+                if(index === 0) tableRows += `<tr><td colspan="4" style="background-color: #dbeafe; font-weight: bold;">Part 1: Listening & Speaking (1-20)</td></tr>`;
+                if(index === 20) tableRows += `<tr><td colspan="4" style="background-color: #dbeafe; font-weight: bold;">Part 2: Reading Skills (21-60)</td></tr>`;
+                if(index === 60) tableRows += `<tr><td colspan="4" style="background-color: #dbeafe; font-weight: bold;">Part 3: Writing & Grammar (61-80)</td></tr>`;
+                
+                tableRows += `
+                    <tr>
+                        <td style="border: 1px solid black; padding: 5px; text-align: center;">${item.q}</td>
+                        <td style="border: 1px solid black; padding: 5px; text-align: center;">${item.user}</td>
+                        <td style="border: 1px solid black; padding: 5px; text-align: center;">${item.correct}</td>
+                        <td style="border: 1px solid black; padding: 5px; text-align: center; color: ${color}; font-weight: bold;">${item.result}</td>
+                    </tr>
+                `;
+            });
+
+            const wordHTML = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+                <meta charset='utf-8'>
+                <title>TCAS Exam Report - ${studentName}</title>
+                <style>
+                    body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; }
+                    h1 { font-size: 18pt; color: #1e3a8a; border-bottom: 2px solid #1e3a8a; padding-bottom: 5px; }
+                    h2 { font-size: 14pt; margin-top: 20px; color: #1e3a8a; }
+                    table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 11pt; }
+                    th { background-color: #f2f2f2; border: 1px solid black; padding: 5px; text-align: left;}
+                    td { border: 1px solid black; padding: 5px; }
+                    .box { border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9; margin-top: 10px; }
+                </style>
+            </head>
+            <body>
+                <h1>TCAS Grade 12 - Diagnostic Report & Academic Profile</h1>
+                <p><strong>Student Name:</strong> ${studentName}</p>
+                <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                
+                <div class="box">
+                    <p style="font-size: 16pt; font-weight: bold; margin: 0;">Overall Score: ${totalPoints} / 100 Points (${overallPercent}%)</p>
+                    <p style="font-size: 14pt; margin: 5px 0;"><strong>Performance Tier:</strong> ${performanceTier}</p>
+                </div>
+
+                <h2>1. Performance Summary</h2>
+                <table>
+                    <thead>
+                        <tr><th>Section</th><th>Items</th><th>Points</th><th>% of Exam</th><th>Target Score (80%)</th><th>Points Scored</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Part 1: Listening & Speaking</td><td>1-20</td><td>25</td><td>25%</td><td>20 points</td><td>${sectionScores.Part1.score * 1.25}</td></tr>
+                        <tr><td>Part 2: Reading Skills</td><td>21-60</td><td>50</td><td>50%</td><td>40 points</td><td>${sectionScores.Part2.score * 1.25}</td></tr>
+                        <tr><td>Part 3: Writing & Grammar</td><td>61-80</td><td>25</td><td>25%</td><td>20 points</td><td>${sectionScores.Part3.score * 1.25}</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>2. Sectional Performance Analysis</h2>
+                <h3>Strengths (Scores > 80%)</h3>
+                <ul>${strengthsHtml}</ul>
+                <h3>Weaknesses (Scores < 60%)</h3>
+                <ul>${weaknessesHtml}</ul>
+                <h3>Pedagogical Targets & Recommendations</h3>
+                <ul>${improvementsHtml}</ul>
+
+                <h2>3. Study Recommendations by Score Range</h2>
+                <table>
+                    <thead>
+                        <tr><th>Score Range</th><th>Level</th><th>Recommendations</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>90-100%</td><td>Advanced</td><td>Focus on specialized vocabulary and academic writing.</td></tr>
+                        <tr><td>80-89%</td><td>Proficient</td><td>Refine skills through practice tests and advanced materials.</td></tr>
+                        <tr><td>70-79%</td><td>Intermediate</td><td>Strengthen weak areas identified in section analysis.</td></tr>
+                        <tr><td>60-69%</td><td>Basic</td><td>Systematic grammar review and reading practice needed.</td></tr>
+                        <tr><td>Below 60%</td><td>Developing</td><td>Foundation building required; focus on core skills.</td></tr>
+                    </tbody>
+                </table>
+
+                <br clear="all" style="page-break-before:always" />
+
+                <h2>4. Complete Item-wise Analysis</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item No.</th>
+                            <th>Student Response</th>
+                            <th>Correct Key</th>
+                            <th>Evaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                    </tbody>
+                </table>
+            </body>
+            </html>
+            `;
+
+            const blob = new Blob(['\ufeff', wordHTML], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `TCAS_Diagnostic_Report_${studentName.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
